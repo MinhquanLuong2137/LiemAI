@@ -5,6 +5,7 @@ on:
     branches: ["main"]
     paths:
       - "LiemAI_Aurius_3/**"
+      - ".github/workflows/deploy-web.yml"
   workflow_dispatch:
 
 permissions:
