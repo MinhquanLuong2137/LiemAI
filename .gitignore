@@ -9,4 +9,6 @@ build/
 dist/
 *.exe
 *.spec
-Release/
+Release/*
+!Release/LiemAI_Aurius_3/
+!Release/LiemAI_Aurius_3/**

@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11131a">
+  <meta name="description" content="LiemAI Aurius 3 — a browser-based AI chat studio.">
+  <title>LiemAI Aurius 3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.6/purify.min.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <!-- Định nghĩa Logo LiemAI 10 cánh dùng chung cho toàn bộ giao diện -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <radialGradient id="welcomeBgGrad" cx="50%" cy="45%" r="60%">
+        <stop offset="0%" stop-color="#b91c1c"/>
+        <stop offset="65%" stop-color="#88081f"/>
+        <stop offset="100%" stop-color="#45030e"/>
+      </radialGradient>
+      <linearGradient id="wGoldL" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fff1b8"/><stop offset="100%" stop-color="#d4a034"/>
+      </linearGradient>
+      <linearGradient id="wGoldD" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ba8623"/><stop offset="100%" stop-color="#684507"/>
+      </linearGradient>
+      <linearGradient id="wObsL" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#383a42"/><stop offset="100%" stop-color="#1f2127"/>
+      </linearGradient>
+      <linearGradient id="wObsD" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#181a1f"/><stop offset="100%" stop-color="#0b0c0e"/>
+      </linearGradient>
+      <filter id="wShadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity="0.6"/>
+      </filter>
+    </defs>
+    <symbol id="liemai-logo" viewBox="0 0 256 256">
+      <rect width="256" height="256" rx="58" fill="url(#welcomeBgGrad)" stroke="#f43f5e" stroke-opacity="0.3" stroke-width="2"/>
+      <g filter="url(#wShadow)" transform="translate(128,128)" stroke="#fef08a" stroke-width="1.2" stroke-linejoin="round">
+        <!-- Ngôi sao 10 cánh Titan đen bên ngoài -->
+        <path d="M0,-112 L0,0 L20.5,-39.5 Z" fill="url(#wObsL)"/>
+        <path d="M0,-112 L0,0 L-20.5,-39.5 Z" fill="url(#wObsD)"/>
+        <path d="M65.8,-90.6 L0,0 L43.9,-5.7 Z" fill="url(#wObsL)"/>
+        <path d="M65.8,-90.6 L0,0 L20.5,-39.5 Z" fill="url(#wObsD)"/>
+        <path d="M106.5,-34.6 L0,0 L43.9,-5.7 Z" fill="url(#wObsL)"/>
+        <path d="M106.5,-34.6 L0,0 L35.6,26.7 Z" fill="url(#wObsD)"/>
+        <path d="M106.5,34.6 L0,0 L35.6,26.7 Z" fill="url(#wObsL)"/>
+        <path d="M106.5,34.6 L0,0 L0,44.3 Z" fill="url(#wObsD)"/>
+        <path d="M65.8,90.6 L0,0 L0,44.3 Z" fill="url(#wObsL)"/>
+        <path d="M65.8,90.6 L0,0 L-35.6,26.7 Z" fill="url(#wObsD)"/>
+        <path d="M0,112 L0,0 L-35.6,26.7 Z" fill="url(#wObsL)"/>
+        <path d="M0,112 L0,0 L-43.9,-5.7 Z" fill="url(#wObsD)"/>
+        <path d="M-65.8,90.6 L0,0 L-43.9,-5.7 Z" fill="url(#wObsL)"/>
+        <path d="M-65.8,90.6 L0,0 L-20.5,-39.5 Z" fill="url(#wObsD)"/>
+        <path d="M-106.5,34.6 L0,0 L-20.5,-39.5 Z" fill="url(#wObsL)"/>
+        <path d="M-106.5,34.6 L0,0 L-43.9,-5.7 Z" fill="url(#wObsD)"/>
+        <path d="M-106.5,-34.6 L0,0 L-43.9,-5.7 Z" fill="url(#wObsL)"/>
+        <path d="M-106.5,-34.6 L0,0 L-20.5,-39.5 Z" fill="url(#wObsD)"/>
+        <path d="M-65.8,-90.6 L0,0 L-20.5,-39.5 Z" fill="url(#wObsL)"/>
+        <path d="M-65.8,-90.6 L0,0 L0,-44.3 Z" fill="url(#wObsD)"/>
+
+        <!-- Ngôi sao 10 cánh Vàng kim loại bên trong -->
+        <g stroke="#fff" stroke-opacity="0.4" stroke-width="0.8">
+          <path d="M0,-54 L0,0 L10.5,-18.2 Z" fill="url(#wGoldL)"/>
+          <path d="M0,-54 L0,0 L-10.5,-18.2 Z" fill="url(#wGoldD)"/>
+          <path d="M31.7,-43.7 L0,0 L20.9,-2.7 Z" fill="url(#wGoldL)"/>
+          <path d="M31.7,-43.7 L0,0 L10.5,-18.2 Z" fill="url(#wGoldD)"/>
+          <path d="M51.4,-16.7 L0,0 L20.9,-2.7 Z" fill="url(#wGoldL)"/>
+          <path d="M51.4,-16.7 L0,0 L17.0,12.7 Z" fill="url(#wGoldD)"/>
+          <path d="M51.4,16.7 L0,0 L17.0,12.7 Z" fill="url(#wGoldL)"/>
+          <path d="M51.4,16.7 L0,0 L0,21.2 Z" fill="url(#wGoldD)"/>
+          <path d="M31.7,43.7 L0,0 L0,21.2 Z" fill="url(#wGoldL)"/>
+          <path d="M31.7,43.7 L0,0 L-17.0,12.7 Z" fill="url(#wGoldD)"/>
+          <path d="M0,54 L0,0 L-17.0,12.7 Z" fill="url(#wGoldL)"/>
+          <path d="M0,54 L0,0 L-20.9,-2.7 Z" fill="url(#wGoldD)"/>
+          <path d="M-31.7,43.7 L0,0 L-20.9,-2.7 Z" fill="url(#wGoldL)"/>
+          <path d="M-31.7,43.7 L0,0 L-10.5,-18.2 Z" fill="url(#wGoldD)"/>
+          <path d="M-51.4,16.7 L0,0 L-10.5,-18.2 Z" fill="url(#wGoldL)"/>
+          <path d="M-51.4,16.7 L0,0 L-20.9,-2.7 Z" fill="url(#wGoldD)"/>
+          <path d="M-51.4,-16.7 L0,0 L-20.9,-2.7 Z" fill="url(#wGoldL)"/>
+          <path d="M-51.4,-16.7 L0,0 L-10.5,-18.2 Z" fill="url(#wGoldD)"/>
+          <path d="M-31.7,-43.7 L0,0 L-10.5,-18.2 Z" fill="url(#wGoldL)"/>
+          <path d="M-31.7,-43.7 L0,0 L0,-21.2 Z" fill="url(#wGoldD)"/>
+        </g>
+        <circle cx="0" cy="0" r="3.5" fill="#fff6d1" stroke="#b45309" stroke-width="0.8"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Conversation and settings">
+      <div class="sidebar-top">
+        <a class="brand" href="#" aria-label="LiemAI Aurius 3 home">
+          <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 256 256"><use href="#liemai-logo"/></svg>
+          </span>
+          <span class="brand-copy">
+            <strong>LiemAI <span>Aurius 3</span></strong>
+            <small>THC Organization</small>
+          </span>
+        </a>
+        <button class="icon-button mobile-close" id="closeSidebar" type="button" aria-label="Close menu">✕</button>
+      </div>
+
+      <button class="button button-primary new-chat-button" id="newChatButton" type="button">
+        <span aria-hidden="true">＋</span> New conversation
+      </button>
+      <button class="button button-quiet skills-button" id="skillsButton" type="button">✦ Memory & skills</button>
+
+      <section class="sidebar-section profile-card" aria-labelledby="profileHeading">
+        <div class="section-heading">
+          <h2 id="profileHeading">Your workspace</h2>
+          <button class="text-button" id="openSettingsButton" type="button">Settings</button>
+        </div>
+        <div class="profile-row">
+          <span class="avatar" id="userAvatar">?</span>
+          <div class="profile-details">
+            <strong id="sidebarUsername">Set your name</strong>
+            <span id="selectedProviderLabel">Groq · Qwen</span>
+          </div>
+        </div>
+        <div class="key-status">
+          <span><i class="status-dot" id="groqKeyDot"></i> Groq key</span>
+          <span><i class="status-dot" id="googleKeyDot"></i> Google key</span>
+        </div>
+      </section>
+
+      <section class="sidebar-section">
+        <div class="section-heading">
+          <h2>Recent sessions</h2>
+          <div class="section-actions">
+            <button class="text-button" id="loadSessionButton" type="button">Import</button>
+            <button class="text-button" id="saveSessionButton" type="button">＋ Save</button>
+          </div>
+        </div>
+        <div class="session-list" id="sessionList" aria-live="polite"></div>
+        <input id="loadFileInput" type="file" accept=".json,application/json" hidden>
+      </section>
+
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-footer">
+        <button class="button button-quiet" id="exportMarkdownButton" type="button">⇩ Export Markdown</button>
+        <p>Static browser app · Your keys stay in this browser.</p>
+      </div>
+    </aside>
+
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="topbar-line">
+          <button class="button button-quiet menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="sidebar">
+            <span aria-hidden="true">☰</span> Menu
+          </button>
+          <div class="mobile-brand">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 256 256"><use href="#liemai-logo"/></svg>
+            </span>
+            <strong>LiemAI Aurius 3</strong>
+          </div>
+          <div class="topbar-actions">
+            <button class="button button-quiet" id="themeToggle" type="button" aria-label="Switch color theme">
+              <span id="themeIcon" aria-hidden="true">☀</span><span id="themeLabel">Light theme</span>
+            </button>
+            <button class="button button-quiet" id="settingsTopButton" type="button">
+              <span aria-hidden="true">⚙</span> Settings
+            </button>
+          </div>
+        </div>
+        <div class="toolbar-line">
+          <label class="model-picker">
+            <span>Model</span>
+            <select id="modelSelect" aria-label="Choose model">
+              <optgroup label="Groq API">
+                <option value="qwen/qwen3.8-27b" selected>Qwen 3.8 27B · Default</option>
+                <option value="openai/gpt-oss-120b">GPT-OSS 120B</option>
+              </optgroup>
+              <optgroup label="Google Gemini API">
+                <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash Lite</option>
+                <option value="gemini-3.1-flash-lite">Gemini 3.1 Flash Lite</option>
+                <option value="gemma-4-26b-a4b-it">Gemma 4 26B A4B IT</option>
+                <option value="gemma-4-31b-it">Gemma 4 31B IT</option>
+                <option value="gemini-3.5-flash">Gemini 3.5 Flash</option>
+                <option value="gemini-3.6-flash">Gemini 3.6 Flash</option>
+              </optgroup>
+            </select>
+          </label>
+          <span class="provider-chip" id="providerChip">GROQ · STREAMING</span>
+          <div class="toolbar-spacer"></div>
+          <button class="button button-quiet" id="undoButton" type="button" title="Remove the last turn">↶ Undo</button>
+          <button class="button button-danger-quiet" id="resetButton" type="button" title="Clear the active conversation">Reset</button>
+        </div>
+      </header>
+
+      <section class="chat-scroll" id="chatScroll" aria-label="Chat conversation">
+        <div class="chat-content" id="chatContent">
+          <section class="welcome" id="welcomeScreen">
+            <div class="welcome-orbit">
+              <span class="welcome-mark" aria-hidden="true">
+                  <svg viewBox="0 0 256 256"><use href="#liemai-logo"/></svg>
+              </span>
+            </div>
+            <p class="eyebrow">YOUR PRIVATE AI WORKSPACE</p>
+            <h1>What are we building<br><span>today?</span></h1>
+            <p class="welcome-copy">Aurius streams responses live, understands files, and keeps your conversations in this browser.</p>
+            <div class="prompt-cards">
+              <button class="prompt-card" data-prompt="Review this code for correctness, edge cases, and clean architecture.">
+                <span class="prompt-icon">⌘</span><span><strong>Review code</strong><small>Find bugs and suggest improvements</small></span><span class="prompt-arrow">↗</span>
+              </button>
+              <button class="prompt-card" data-prompt="Help me brainstorm a story idea with a compelling character arc.">
+                <span class="prompt-icon">✦</span><span><strong>Develop an idea</strong><small>Turn a rough thought into a plan</small></span><span class="prompt-arrow">↗</span>
+              </button>
+            </div>
+            <div class="welcome-shortcuts"><span>Enter to send</span><kbd>Shift</kbd><span>+</span><kbd>Enter</kbd><span>for a new line</span></div>
+          </section>
+          <div class="message-list" id="messageList" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="composer-wrap" id="dropZone" aria-label="Message composer">
+        <div class="drop-hint" id="dropHint">Drop a text file to attach it</div>
+        <div class="attachment-tray" id="attachmentTray" hidden>
+          <span class="attachment-icon" aria-hidden="true">↳</span>
+          <span class="attachment-name" id="attachmentName"></span>
+          <button class="icon-button" id="removeAttachmentButton" type="button" aria-label="Remove attachment">✕</button>
+        </div>
+        <div class="composer">
+          <input id="fileInput" type="file" accept="text/*,.md,.py,.js,.ts,.json,.html,.css,.csv,.log,.yaml,.yml,.xml,.toml,.ini,.sql,.sh,.ps1" hidden>
+          <button class="icon-button attach-button" id="attachButton" type="button" aria-label="Attach a file" title="Attach file">＋</button>
+          <textarea id="messageInput" rows="1" placeholder="Message LiemAI Aurius 3…" aria-label="Your message"></textarea>
+          <button class="button button-stop" id="stopButton" type="button" hidden>Stop</button>
+          <button class="send-button" id="sendButton" type="button" aria-label="Send message" title="Send message">↑</button>
+        </div>
+        <div class="composer-footnote">
+          <span>AI can make mistakes. Check important information.</span>
+          <span id="saveStatus">Auto-save is on</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="settings-dialog" id="settingsDialog" aria-labelledby="settingsTitle">
+    <form class="settings-form" id="settingsForm">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">PERSONALIZE YOUR WORKSPACE</p>
+          <h2 id="settingsTitle">Settings</h2>
+        </div>
+        <button class="icon-button" id="closeSettingsButton" type="button" aria-label="Close settings">✕</button>
+      </div>
+      <p class="dialog-intro" id="settingsIntro">Add a name to start chatting. Provider keys are only needed for the models you use.</p>
+      <label class="field-label" for="usernameInput">Your name <span class="required-mark">*</span></label>
+      <input class="text-input" id="usernameInput" name="username" type="text" autocomplete="name" maxlength="80" required>
+
+      <div class="settings-divider"></div>
+      <div class="field-heading">
+        <div><h3>Provider keys</h3><p>Sent directly to the selected provider. Stored in this browser only.</p></div>
+      </div>
+      <label class="field-label" for="groqApiKeyInput">Groq API key <span class="field-note">Required for Groq models</span></label>
+      <input class="text-input" id="groqApiKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="gsk_…">
+      <label class="field-label" for="googleApiKeyInput">Google API key <span class="field-note">Required for Gemini and Gemma</span></label>
+      <input class="text-input" id="googleApiKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…">
+
+      <div class="settings-divider"></div>
+      <div class="settings-grid">
+        <label class="setting-control">
+          <span><strong>Creativity</strong><small id="temperatureValue">0.7</small></span>
+          <input id="temperatureInput" type="range" min="0" max="1.5" step="0.1" value="0.7">
+        </label>
+        <label class="setting-control">
+          <span><strong>Font size</strong><small id="fontSizeValue">15 px</small></span>
+          <input id="fontSizeInput" type="range" min="13" max="19" step="1" value="15">
+        </label>
+        <label class="setting-control setting-toggle">
+          <span><strong>Auto-save session</strong><small>Keep active chat in this browser</small></span>
+          <input id="autoSaveInput" type="checkbox" checked>
+        </label>
+      </div>
+
+      <section class="memory-section">
+        <div class="field-heading"><div><h3>Personal memory</h3><p>Optional context included in your system prompt.</p></div></div>
+        <textarea class="text-input memory-input" id="personalMemoryInput" rows="3" placeholder="Preferences, ongoing projects, or context to remember…"></textarea>
+      </section>
+
+      <div class="dialog-error" id="settingsError" role="alert" hidden></div>
+      <div class="dialog-actions">
+        <button class="button button-quiet" id="cancelSettingsButton" type="button">Cancel</button>
+        <button class="button button-primary" type="submit" id="saveSettingsButton">Save settings</button>
+      </div>
+      <p class="privacy-note">On shared devices, remove your API keys before leaving. Browser storage is not encrypted.</p>
+    </form>
+  </dialog>
+
+  <dialog class="settings-dialog compact-dialog" id="skillDialog" aria-labelledby="skillDialogTitle">
+    <form class="settings-form" id="skillForm">
+      <div class="dialog-heading">
+        <div><p class="eyebrow">CUSTOMIZE RESPONSES</p><h2 id="skillDialogTitle">Skills</h2></div>
+        <button class="icon-button" id="closeSkillsButton" type="button" aria-label="Close skills">✕</button>
+      </div>
+      <p class="dialog-intro">Enable skills to add focused instructions to your system prompt.</p>
+      <div class="skill-list" id="skillList"></div>
+      <div class="settings-divider"></div>
+      <div class="field-heading"><div><h3>Add a skill</h3></div></div>
+      <label class="field-label" for="newSkillName">Name</label>
+      <input class="text-input" id="newSkillName" maxlength="60" placeholder="e.g. Python reviewer">
+      <label class="field-label" for="newSkillInstruction">Instructions</label>
+      <textarea class="text-input memory-input" id="newSkillInstruction" rows="3" placeholder="What should LiemAI focus on?"></textarea>
+      <div class="dialog-error" id="skillError" role="alert" hidden></div>
+      <div class="dialog-actions">
+        <button class="button button-quiet" id="cancelSkillsButton" type="button">Close</button>
+        <button class="button button-primary" type="submit">Add skill</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
