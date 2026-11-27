@@ -1,12 +1,18 @@
 Try my first Vietnamese rebadged Chatbot (")>
 
-# <img src="icon.ico" width="32" height="32" alt="LiemAI Icon"> LiemAI — Evolution of a Custom AI Assistant (CLI & Lumique 3 Web Studio)
+# <img src="icon.ico" width="32" height="32" alt="LiemAI Icon"> LiemAI — Evolution of a Custom AI Assistant (CLI & Web Studio)
 
 ![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![Python](https://img.shields.io/badge/Python-3.10+-blue)
 ![Status](https://img.shields.io/badge/Status-Active-success)
 
-> An open-source showcase tracking the architectural evolution of **LiemAI** (created by **Lương Minh Quân**) — from a minimalist command-line prototype (`v1.0`) to an Object-Oriented Multi-Model Terminal Studio (**LiemAI 3.0**) and a full-stack Dark-Mode Web Interface (**LiemAI Lumique 3**).
+> An open-source showcase tracking the architectural evolution of **LiemAI** (created by **Lương Minh Quân**) — from a minimalist command-line prototype (`v1.0`) to an Object-Oriented Multi-Model Terminal Studio (**LiemAI 3.0**), the **LiemAI Lumique 3** web experience, and the static, browser-based **LiemAI Aurius 3**.
+
+### 🌐 Live Aurius 3 Deployment
+
+Try **LiemAI Aurius 3** directly in your browser:
+
+**[https://minhquanluong2137.github.io/LiemAI/](https://minhquanluong2137.github.io/LiemAI/)**
 
 ---
 
@@ -20,10 +26,11 @@ Try my first Vietnamese rebadged Chatbot (")>
 | **v2.1** | `LiemAI 2.1 Demo` | Unified event loop, HTTP Header API key security, Sliding Window context (`MAX_CONTEXT_TURNS`), and runtime `/key` & `/status` commands. |
 | **v3.0 (CLI)** | **`LiemAI 3.0`** | **OOP Terminal Studio:** 4-class modular OOP design, Dual-Engine hot-swapping (Gemini + Groq), TCP connection pooling (`requests.Session`), `shlex` file path parser, `/undo`, `/history`, and Markdown report exporting (`/export`). |
 | **v3.0 (Web)** | **`LiemAI Lumique 3`** | **Full-Stack Web Studio:** Modern browser GUI (Flask + Tailwind CSS + Marked.js + Highlight.js) in a sleek Soft Rose palette, featuring 3-mode theme switching (**🌙 Dark / ☀️ Light / ⚡ High Contrast**), **Personal Intelligence & Custom Skills** management, 1-click file attachments (`📎`), and a direct header shutdown button (`⏻ Exit`). |
+| **Aurius 3 (Static Web)** | **`LiemAI Aurius 3`** | **Browser-Based AI Studio:** A dependency-light JavaScript application optimized for GitHub Pages, with Groq and Google Gemini BYOK support, live streaming, local browser settings, sessions and memory, custom skills, file attachments, Markdown export, dark/light themes, and responsive navigation. |
 
 ---
 
-## 🖥️ Dual-Edition Overview
+## 🖥️ Edition Overview
 
 ### 1. LiemAI Lumique 3 (Web Studio Edition)
 Designed for a seamless, modern browser experience similar to leading web AI studios:
@@ -39,6 +46,16 @@ Built for developers who love fast, keyboard-centric terminal workflows:
 * **Rich TUI Dashboard:** Live status bar displaying active user, current model engine, temperature, context turns, auto-save state, and account tier.
 * **Graceful Stream Interruption:** Press `Ctrl + C` mid-generation to stop a lengthy response cleanly without crashing the application.
 * **Smart Sliding Context Window:** Automatically trims old messages while preserving strict `user`/`assistant` role alignment.
+
+### 3. LiemAI Aurius 3 (Static Browser Edition)
+[Launch LiemAI Aurius 3](https://minhquanluong2137.github.io/LiemAI/) — no Python server is required:
+* **Static GitHub Pages Deployment:** Runs entirely as a browser application from `LiemAI_Aurius_3/`.
+* **Dual-Provider BYOK:** Uses Groq or Google Gemini API keys supplied through the in-app settings panel.
+* **Live Streaming Chat:** Streams model responses, supports Markdown and syntax-highlighted code blocks, and provides Undo/Reset controls.
+* **Local Workspace:** Stores settings and conversations in browser local storage, with JSON session import/save and Markdown transcript export.
+* **Personal Intelligence:** Supports a persistent personal memory profile and toggleable custom skills.
+* **Files and Conversations:** Attaches local files through the picker or drag-and-drop, and keeps the recent-session list available from the sidebar.
+* **Privacy-Friendly Configuration:** API keys and preferences remain in the current browser and are not sent to a LiemAI-hosted server.
 
 ---
 
@@ -66,6 +83,12 @@ Respond accurately, clearly, and in the user's language.
 The apps prefer `LIEMAI_SYSTEM_PROMPT` (or `SYS_PROMPT`) from `.env` when set; otherwise, they load `prompt_v30.txt`. If neither is configured, they use a minimal fallback prompt with no personal details.
 
 ### 3. Launch Your Preferred Edition
+
+* **To open LiemAI Aurius 3 (Static Browser Edition):**
+
+  [https://minhquanluong2137.github.io/LiemAI/](https://minhquanluong2137.github.io/LiemAI/)
+
+  API keys are entered locally in the app's settings panel. No Python server or external LiemAI backend is required.
 
 * **To launch LiemAI Lumique 3 (Web Studio):**
   ```bash
