@@ -431,10 +431,10 @@ HTML_TEMPLATE = r"""
                 <span class="text-xs theme-text-sub font-medium hidden md:inline" data-i18n="modelLabel">Mô hình:</span>
                 <select id="modelSelect" onchange="updateSettings()"
                     class="theme-card border text-xs sm:text-sm rounded-xl px-2.5 sm:px-3 py-1.5 focus:outline-none focus:border-rose-500 font-medium cursor-pointer">
-                    <option value="gemini-3.7-flash">✨ Gemini 3.7 Flash (Thế hệ mới)</option>
-                    <option value="gemini-3.6-flash">⚡ Gemini 3.6 Flash (Fast - v1.5)</option>
-                    <option value="gemini-3.5-flash" selected>🚀 Gemini 3.5 Flash (Stable - v2.1)</option>
-                    <option value="qwen/qwen3.8-27b">🔥 Qwen 3.8 27B qua Groq (Bản 1.0)</option>
+                    <option value="gemini-4-hydrogen">✨ Extra </option>
+                    <option value="gemini-4-helium">⚡ High </option>
+                    <option value="gemini-3.5-flash" selected>🚀 Stable Fast </option>
+                    <option value="qwen/qwen3.8-27b">🔥 Stable Lite </option>
                 </select>
 
                 <!-- BỘ CHỌN GIAO DIỆN -->
