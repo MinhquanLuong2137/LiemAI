@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#11131a">
   <meta name="description" content="LiemAI Aurius 3 — a browser-based AI chat studio.">
   <title>LiemAI Aurius 3</title>
+  <link id="favicon" rel="icon" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -93,6 +94,39 @@
       </g>
     </symbol>
   </svg>
+
+  <script>
+  (() => {
+      const symbol = document.getElementById("liemai-logo");
+      if (!symbol) return;
+
+      const svg = symbol.closest("svg").cloneNode(true);
+
+      svg.removeAttribute("style");
+      svg.removeAttribute("width");
+      svg.removeAttribute("height");
+      svg.removeAttribute("aria-hidden");
+
+      svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+      svg.setAttribute("viewBox", "0 0 256 256");
+      svg.setAttribute("width", "256");
+      svg.setAttribute("height", "256");
+
+      const use = document.createElementNS(
+          "http://www.w3.org/2000/svg", "use"
+      );
+
+      use.setAttribute("href", "#liemai-logo");
+      svg.appendChild(use);
+
+      const svgString = new XMLSerializer().serializeToString(svg);
+
+      document.getElementById("favicon").href =
+          "data:image/svg+xml;charset=utf-8," +
+          encodeURIComponent(svgString);
+  })();
+  </script>
+  
 
   <div class="app-shell">
     <aside class="sidebar" id="sidebar" aria-label="Conversation and settings">
