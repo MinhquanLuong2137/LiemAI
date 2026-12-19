@@ -27,7 +27,7 @@ def load_system_prompt(user_name: str) -> str:
                 template = prompt_file.read()
         except FileNotFoundError:
             template = (
-                "You are LiemAI, a helpful AI assistant. "
+                "You are LiemAI Lumique 3, a helpful AI assistant. "
                 "The current conversation user is {name}."
             )
     return template.replace("{name}", user_name)
@@ -52,10 +52,10 @@ class LiemConfig:
     GROQ_API_KEY = os.getenv("API_KEY_V10") or os.getenv("GROQ_API_KEY")
 
     MODELS = {
-        "gemini-3.7-flash": {"name": "✨ Gemini 3.7 Flash (Thế hệ mới)", "provider": "gemini"},
-        "gemini-3.6-flash": {"name": "Gemini 3.6 Flash (Fast - v1.5)", "provider": "gemini"},
-        "gemini-3.5-flash": {"name": "Gemini 3.5 Flash (Stable - v2.1)", "provider": "gemini"},
-        "qwen/qwen3.8-27b": {"name": "Qwen 3.8 27B (Groq - v1.0)", "provider": "groq"},
+        "gemini-4-hydrogen": {"name": "Gemini 4 Hydrogen (Premium)", "provider": "gemini"},
+        "gemini-4-helium": {"name": "Gemini 4 Helium (High)", "provider": "gemini"},
+        "gemini-3.5-flash": {"name": "Gemini 3.5 Flash (Fast)", "provider": "gemini"},
+        "qwen/qwen3.8-27b": {"name": "Qwen 3.8 27B (Stable)", "provider": "groq"},
     }
 
 

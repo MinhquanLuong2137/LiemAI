@@ -77,9 +77,9 @@ class LiemConfig:
             "name": "Gemini 3.6 Flash (Tốc độ cao - Bản 1.5)",
         },
         "3": {
-            "id": "gemini-3.5-flash",
+            "id": "gemini-3.7-flash",
             "provider": "gemini",
-            "name": "Gemini 3.5 Flash (Ổn định - Bản 2.1)",
+            "name": "Gemini 3.7 Flash (Ổn định - Bản 2.1)",
         },
         "4": {
             "id": "qwen/qwen3.8-27b",

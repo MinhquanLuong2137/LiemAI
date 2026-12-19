@@ -14,7 +14,9 @@ const MODELS = [
   { id: "gemma-4-26b-a4b-it", label: "Gemma 4 26B A4B IT", provider: "google" },
   { id: "gemma-4-31b-it", label: "Gemma 4 31B IT", provider: "google" },
   { id: "gemini-3.5-flash", label: "Gemini 3.5 Flash", provider: "google" },
-  { id: "gemini-3.6-flash", label: "Gemini 3.6 Flash", provider: "google" }
+  { id: "gemini-3.6-flash", label: "Gemini 3.6 Flash", provider: "google" },
+  { id: "gemini-4-helium", label: "Gemini 4 helium", provider: "google" },
+  { id: "gemini-4-hydrogen", label: "Gemini 4 Hydrogen", provider: "google" }
 ];
 
 const DEFAULT_SKILLS = [

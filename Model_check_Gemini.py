@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # 2. Lấy API key từ biến môi trường
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY_V15")
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY_V20")
 
 # Kiểm tra xem key đã được nạp thành công chưa
 if not GEMINI_API_KEY:
